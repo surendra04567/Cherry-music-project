@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Trending Songs</title>
+  <link rel="stylesheet" href="./mid.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #111;
+      padding: 2rem;
+    }
+
+    h2 {
+      color: #f0f0f0;
+    }
+
+    .scroll-container {
+     position: relative;
+  margin: 20px 0;
+    }
+
+    .scroll-row {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+      padding: 10px 40px;
+      scroll-behavior: smooth;
+    }
+
+    .scroll-row::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .scroll-row::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 4px;
+    }
+
+ .scroll-btn {
+   position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #ffffff;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  
+}
+
+.scroll-btn.left {
+  left: 5px;
+}
+
+.scroll-btn.right {
+  right:5px;
+}
+
+
+    .scroll-btn:hover {
+       background: #1db954; /* Spotify green */
+       /* transform: scale(1.1); */
+    }
+  .scroll-btn:hover svg path {
+     stroke: #fff;
+}
+
+    .scroll-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: #333;
+    }
+
+    .card {
+      position: relative;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      transition: transform 0.3s;
+      min-width: 160px;
+      flex: 0 0 auto;
+    }
+
+    .card:hover { transform: scale(1.03); }
+
+    .card img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+    }
+
+    .info {
+      padding: 10px;
+    }
+
+    .title {
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .artist {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: rgba(0, 0, 0, 0.6);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .play-button svg {
+      fill: white;
+      width: 20px;
+      height: 20px;
+    }
+
+    .card:hover .play-button { opacity: 1; }
+
+    .card.hovered {
+      outline: 3px solid #1db954;
+      transform: scale(1.05);
+    }
+
+    .artist-card {
+      text-align: center;
+      min-width: 120px;
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: #f0f0f0;
+      cursor: pointer;
+    }
+
+    .artist-card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+  .grid-five-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 20px;
+  padding: 10px 40px;
+  max-height: calc(5 * 220px); /* 5 rows approx */
+  overflow-y: auto;
+}
+ /* top */
+  .carousel-wrapper {
+      position: relative;
+      overflow: hidden;
+      padding: 20px 0;
+    }
+
+    .carousel-container {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      gap: 16px;
+      padding: 10px 40px;
+    }
+
+    .carousel-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .carousel-card {
+      min-width: 250px;
+      height: 320px;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+
+    .carousel-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .overlay-info {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+      color: white;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+
+    .overlay-info h3 {
+      margin: 0;
+      font-size: 22px;
+      color: #fdd835;
+    }
+
+    .language-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: #fdd835;
+      color: #333;
+      padding: 2px 8px;
+      font-size: 12px;
+      border-radius: 3px;
+    }
+
+    .arrow-control {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: white;
+      border: none;
+      font-size: 28px;
+      border-radius: 50%;
+      padding: 5px 12px;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.2);
+      z-index: 10;
+    }
+
+    .arrow-left {
+      left: 10px;
+    }
+
+    .arrow-right {
+      right: 10px;
+    }
+      .music-slider-section {
+      position: relative;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .music-scroll-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      gap: 16px;
+      padding: 10px 40px;
+    }
+
+    .music-scroll-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .music-card {
+      position: relative;
+      min-width: 260px;
+      height: 340px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      background: #000;
+      cursor: pointer;
+    }
+
+    .music-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .genre-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #fdd835;
+      color: #000;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: bold;
+      border-radius: 4px;
+    }
+
+    .card-overlay {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+      color: white;
+    }
+
+    .card-overlay h3 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fdd835;
+    }
+
+    .scroll-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: white;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      width: 40px;
+      height: 40px;
+      z-index: 2;
+    }
+
+    .scroll-left {
+      left: 10px;
+    }
+
+    .scroll-right {
+      right: 10px;
+    }
+.site-footer {
+  background-color: #111;
+  padding: 40px 20px;
+  font-family: sans-serif;
+  color: white;
+  font-size: 14px;
+}
+
+.footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.footer-column {
+  flex: 1 1 180px;
+  margin: 10px;
+}
+
+.footer-column h4 {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 6px;
+  color: white;
+}
+.copyright{
+    color: #ff3c78;
+}
+
+.footer-bottom {
+  border-top: 1px solid #ccc;
+  margin-top: 30px;
+  padding-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-links span {
+  margin-right: 20px;
+  color:#ff3c78;
+
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ff3c78;
+}
+
+.footer-social img {
+  width: 20px;
+  height: 20px;
+  opacity: 0.7;
+  border-radius: 50px;
+}
+
+.footer-social img:hover {
+  opacity: 1;
+}
+
+@media (max-width: 768px) {
+  .footer-columns {
+    flex-direction: column;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+
+
+    @media (max-width: 768px) {
+      .scroll-btn {
+        display: none;
+      }
+    }
+     /* 🔻 Mobile responsiveness */
+    @media screen and (max-width: 600px) {
+      .footer-player {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px;
+        gap: 10px;
+      }
+
+      .song-info {
+        width: 100%;
+      }
+
+      .controls {
+        justify-content: space-around;
+        width: 100%;
+        gap: 15px;
+      }
+
+      .right-section {
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      /* Optional: Hide some buttons on small screens */
+      .right-section i.fa-volume-up,
+      .right-section i.fa-ellipsis-h,
+      .controls i.fa-share-square,
+      .controls i.fa-random {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="music-slider-section">
+  <button class="scroll-btn scroll-left" onclick="scrollMusicLeft()">&#10094;</button>
+  <button class="scroll-btn scroll-right" onclick="scrollMusicRight()">&#10095;</button>
+
+  <div class="music-scroll-track" id="musicTrack">
+    <!-- Card 1 -->
+    <div class="music-card">
+      <img src="./project images/chutamale.png" alt="Punjabi Best Hits">
+      <!-- <span class="genre-badge">chuttamalle</span> -->
+      <div class="card-overlay">
+        <h3>ROMANTIC HITS</h3>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="music-card">
+      <img src="./project images/saalar.png" alt="Indie Love">
+      <div class="card-overlay">
+        <h3>MASS HITS</h3>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="music-card">
+      <img src="./project images/hit3pr.png" alt="Hip Hop Vibes">
+      <div class="card-overlay">
+        <h3>NEW RELEASES</h3>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="music-card">
+      <img src="./project images/hiphop.png" alt="Romantic Songs">
+      <!-- <span class="genre-badge">Hindi</span> -->
+      <div class="card-overlay">
+        <h3>HIP HOP</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Trending Now -->
+  <h2>Trending Now</h2>
+  <div class="scroll-container">
+<button class="scroll-btn left" onclick="scrollRowLeft('scrollRow1')">
+    <svg viewBox="0 0 24 24" width="24" height="24">
+      <path d="M15 6L9 12L15 18" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <div class="scroll-row" id="scrollRow1"></div>
+
+  <button class="scroll-btn right" onclick="scrollRowRight('scrollRow1')">
+    <svg viewBox="0 0 24 24" width="24" height="24">
+      <path d="M9 6L15 12L9 18" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</div>
+
+
+  <!-- Recently Played -->
+  <!-- <h2>Recently Played</h2> -->
+  <div class="scroll-container">
+  <button class="scroll-btn left" onclick="scrollRowLeft('scrollRow2')">
+    <svg viewBox="0 0 24 24" width="24" height="24">
+      <path d="M15 6L9 12L15 18" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <div class="scroll-row" id="scrollRow2"></div>
+
+<button class="scroll-btn right" onclick="scrollRowRight('scrollRow2')">
+    <svg viewBox="0 0 24 24" width="24" height="24">
+      <path d="M9 6L15 12L9 18" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</div>
+
+
+  <!-- Top Albums -->
+  <h2>Top Albums</h2>
+     <div class="scroll-container">
+<button class="scroll-btn left" onclick="scrollRowLeft('scrollRow3')">
+    <svg viewBox="0 0 24 24" width="24" height="24">
+      <path d="M15 6L9 12L15 18" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <div class="scroll-row" id="scrollRow3"></div>
+
+  <button class="scroll-btn right" onclick="scrollRowRight('scrollRow3')">
+    <svg viewBox="0 0 24 24" width="24" height="24">
+      <path d="M9 6L15 12L9 18" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</div>
+
+  <!-- Recommended Artists -->
+  <h2>Recommended Artist Stations</h2>
+  <div class="scroll-row">
+    <a href="#" class="artist-card"><img src="project images/arjithsingh.webp" alt="Arijit Singh" /><div class="title">Arijit Singh</div><div class="artist">Artist Radio</div></a>
+    <a href="#" class="artist-card"><img src="project images/mmkeeravani.jpg" alt="MM Keeravani" /><div class="title">MM Keeravani</div><div class="artist">Artist Radio</div></a>
+    <a href="#" class="artist-card"><img src="project images/sidsrirsm.webp" alt="Sid Sriram" /><div class="title">Sid Sriram</div><div class="artist">Artist Radio</div></a>
+    <a href="#" class="artist-card"><img src="project images/dsp.jpg" alt="Devi Sri Prasad" /><div class="title">Devi Sri Prasad</div><div class="artist">Artist Radio</div></a>
+    <a href="#" class="artist-card"><img src="project images/Anirudh-Ravichander.webp" alt="Anirudh" /><div class="title">Anirudh</div><div class="artist">Artist Radio</div></a>
+    <a href="#" class="artist-card"><img src="project images/S-S-Thaman.webp" alt="SS Thaman" /><div class="title">SS Thaman</div><div class="artist">Artist Radio</div></a>
+    <a href="#" class="artist-card"><img src="project images/chitra.jpeg" alt="K. S. Chithra" /><div class="title">K. S. Chithra</div><div class="artist">Artist Radio</div></a>
+  </div>
+  <!-- Religion -->
+  <h2>Religion</h2>
+  <div class="scroll-container">
+<button class="scroll-btn left" onclick="scrollRowLeft('scrollRow4')">
+    <svg viewBox="0 0 24 24" width="24" height="24">
+      <path d="M15 6L9 12L15 18" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <div class="scroll-row" id="scrollRow4"></div>
+
+<button class="scroll-btn right" onclick="scrollRowRight('scrollRow4')">
+    <svg viewBox="0 0 24 24" width="24" height="24">
+      <path d="M9 6L15 12L9 18" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</div>
+
+  <!-- Editorial Picks -->
+  <h2>Editorial Picks</h2>
+    <div class="scroll-container">
+  <button class="scroll-btn left" onclick="scrollRowLeft('scrollRow5')">
+    <svg viewBox="0 0 24 24" width="24" height="24">
+      <path d="M15 6L9 12L15 18" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <div class="scroll-row" id="scrollRow5"></div>
+
+  <button class="scroll-btn right" onclick="scrollRowRight('scrollRow5')">
+    <svg viewBox="0 0 24 24" width="24" height="24">
+      <path d="M9 6L15 12L9 18" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</div>
+  <h2>PickYourMood</h2>
+<div class="grid-five-rows" id="scrollRow6"></div>
+<footer class="site-footer">
+  <div class="footer-columns">
+    <div class="footer-column">
+      <h4>Top Artists</h4>
+      <ul>
+        <li>Neha Kakkar</li>
+        <li>Arijit Singh</li>
+        <li>Badshah</li>
+        <li>Justin Bieber</li>
+        <li>Himesh Reshammiya</li>
+        <li>Lata Mangeshkar</li>
+        <li>Diljit Dosanjh</li>
+        <li>Ed Sheeran</li>
+        <li>Shreya Ghoshal</li>
+        <li>Sanam Puri</li>
+        <li>Armaan Malik</li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Top Actors</h4>
+      <ul>
+        <li>Salman Khan</li>
+        <li>Allu Arjun</li>
+        <li>Sunny Leone</li>
+        <li>Amitabh Bachchan</li>
+        <li>Varun Dhawan</li>
+      </ul>
+      <h4>Browse</h4>
+      <ul>
+        <li>New Releases</li>
+        <li>Featured Playlists</li>
+        <li>Weekly Top Songs</li>
+        <li>Top Artists</li>
+        <li>Top Charts</li>
+        <li>Top Radios</li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Devotional Songs</h4>
+      <ul>
+        <li>Krishna Bhajan</li>
+        <li>Mahamrityunjaya Mantra</li>
+        <li>Deva Shree Ganesha</li>
+        <li>Hanuman Chalisa</li>
+        <li>Gayatri Mantra</li>
+        <li>Mata Ke Bhajan</li>
+        <li>Durga Chalisa</li>
+        <li>Maiya Yashoda</li>
+        <li>Bhakti Geet</li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Language</h4>
+      <ul>
+        <li>Hindi Songs</li>
+        <li>Punjabi Songs</li>
+        <li>Bhojpuri Songs</li>
+        <li>Tamil Songs</li>
+        <li>Telugu Songs</li>
+        <li>Kannada Songs</li>
+        <li>Gujarati Songs</li>
+        <li>Marathi Songs</li>
+        <li>Odia Songs</li>
+        <li>Rajasthani Songs</li>
+        <li>Haryanvi Songs</li>
+        <li>Assamese Songs</li>
+        <li>Malayalam Songs</li>
+        <li>Bengali Songs</li>
+      </ul>
+    </div>
+    <div class="footer-column">
+      <h4>Artist Originals</h4>
+      <ul>
+        <li>Zaeden - Dooriyan</li>
+        <li>Raghav - Sufi</li>
+        <li>SIXK - Dansa</li>
+        <li>Siri - My Jam</li>
+        <li>Lost Stories - "Mai Ni Meriye"</li>
+      </ul>
+      <h4>Company</h4>
+      <ul>
+        <li>About Us</li>
+        <li>Culture</li>
+        <li>Blog</li>
+        <li>Jobs</li>
+        <li>Press</li>
+        <li>Advertise</li>
+        <li>Terms & Privacy</li>
+        <li>Help & Support</li>
+        <li>Grievances</li>
+        <li>Cherry Artist Insights</li>
+        <li>Cherry YourCast</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="footer-links">
+      <span>Cherry Pro</span>
+      <span>Cherry for iOS</span>
+      <span>Cherry for Android</span>
+      <span>New Releases</span>
+    </div>
+    <div class="copyright">
+      © 2025 Cherry Media Limited All rights reserved.
+    </div>
+    <div class="footer-social">
+      <span>FOLLOW US</span>
+      <a href="#"><img src="./project images/Facebook Advertising.webp" alt="Facebook" /></a>
+      <a href="#"><img src="./project images/insta.avif" alt="Instagram" /></a>
+      <a href="#"><img src="./project images/linked in.jpg" alt="LinkedIn" /></a>
+    </div>
+  </div>
+</footer>
+<script>
+
+    const trendingSongs = [
+      { title: "Devara Part 1", artist: "An Anirudh Musical", image: "project images/devara play list.jpg", audio: "songs/chuttamlle.mp3",link : "frame.html" },
+      { title: "Aravinda Sametha", artist: "SS Thaman", image: "project images/aravinda sametha.jpg", audio: "songs/aravinda sametha ananaga.mp3" },
+      { title: "Hit 3", artist: "Sid Sriram", image: "project images/Hit3ply.jpeg", audio: "songs/hit3premavelluva.mp3" },
+      { title: "WAR 2", artist: "Pritam", image: "project images/war2ply.jpg", audio: "songs/war2s1.mp3" },
+      { title: "Sita Ramam", artist: "Vishal Chandrasekhar", image: "project images/sitaramamplaylist.jpg", audio: "songs/sitaramams1.mp3" },
+      { title: "Kannappa", artist: "Vishal Chandrasekhar", image: "project images/kannappaply.jpg", audio: "songs/kanappas1.mp3" },
+      { title: "Jersey", artist: "Anirudh Ravichander", image: "project images/jerseyplaylist.jpg", audio: "songs/jesrseys1.mp3" },
+      
+    ];
+
+    const recentlyPlayed = [
+      { title: "Kabir Singh", artist: "Mithoon", image: "project images/kabirsinghply.jpg", audio: "songs/kabirsingh1.mp3" },
+      { title: "Animal", artist: "Pritam", image: "project images/Animal-Movie-Poster-819x1024.webp", audio: "songs/animals1.mp3" },
+      { title: "Pushpa", artist: "DSP", image: "project images/pusphaply.jpg", audio: "songs/puspas1.mp3" },
+      { title: "Salaar", artist: "Ravi Basrur", image: "project images/saalarply.jpg", audio: "songs/saalars1.mp3" },
+      { title: "KGF", artist: "Ravi Basrur", image: "project images/kgfply.jpg", audio: "songs/kgfs1.mp3" },
+      { title: "Dear Comrade", artist: "Justin Prabhakaran", image: "project images/dearcomradeply.jpg", audio: "songs/dearcomrades1.mp3" },
+      { title: "Bahubali", artist: "M. M. Keeravani", image: "project images/bahubaliply.jpg", audio: "songs/bahubalis1.mp3" }
+    ];
+
+    const topAlbums = [
+      { title: "Brahmastra", artist: "Pritam", image: "project images/brahmastraply1.jpg", audio: "songs/brahmahastra.mp3" },
+      { title: "Kubera", artist: "Devi Sri Prasad", image: "project images/kubeera.jpg", audio: "songs/kubeeras1.mp3" },
+      { title: "OG", artist: "Thaman S", image: "project images/og.jpg", audio: "songs/ogs1.mp3" },
+      { title: "Leo", artist: "Thaman S", image: "project images/leoply.jpg", audio: "songs/leos1.mp3" },
+      { title: "Radhe Shyam ", artist: "Justin Prabhakaran", image: "project images/radheshyam.webp", audio: "songs/radheshyams2.mp3" },
+       { title: "Nannaku Prematho", artist: "DSP", image: "project images/nanaku ply.png", audio: "songs/nanakupremathos1.mp3" },
+    ];
+
+    const religion = [
+      { title: "Hanuman Chalisa", artist: "Hariharan", image: "project images/krishna.jpeg", audio: "songs/hanuman.mp3" },
+      { title: "Bhagavad Gita", artist: "Kishori Amonkar", image: "project images/bhagavadgitaasts1.jpg", audio: "songs/gita.mp3" },
+      { title: "Sai Bhajan", artist: "Lata Mangeshkar", image: "project images/jesus.jpg", audio: "songs/sai.mp3" }
+    ];
+
+    const editorialPicks = [
+      { title: "Pushpa 2", artist: "DSP", image: "project images/pushpa2ply.jpg", audio: "songs/pushpa2s1.mp3" },
+      { title: "Jailer", artist: "Anirudh", image: "project images/jailerply.jpeg", audio: "songs/jailers1.mp3" },
+      { title: "RRR", artist: "MM Keeravani", image: "project images/RRRply.jpg", audio: "songs/RRRs1.mp3" },
+      { title: "Geetha Govindam", artist: "Gopi Sunder", image: "project images/geetagovindamply.webp", audio: "songs/geetagovindams1.mp3" },
+      { title: "Junior", artist: "Devi Sri Prasad", image: "project images/juniorply.avif", audio: "songs/juniors1.mp3" },
+      { title: "Guntur Kaaram", artist: "Thaman S", image: "project images/guntur-karamply.jpg", audio: "songs/gunturkaraams1.mp3" },
+    ];
+const PickYourMood = [
+  { title: "Hey Naayak", artist: "Thaman ss", image: "project images/naayak.jpeg", audio: "songs/naayaks1.mp3" },
+  { title: "Neneppudaina", artist: "S.S. Thaman", image: "project images/Ramayya Vasthavayya.jpg", audio: "songs/ramayyavasthavyys1.mp3" },
+  { title: "Gala Gala", artist: "S.S. Thaman", image: "project images/racegurramply.webp", audio: "songs/racegurrams1.mp3" },
+  { title: "Ororo Yogi", artist: "Ramana Gogula", image: "project images/Yogi-2006-250x250.jpg", audio: "songs/yogis1.mp3" },
+  { title: "Sir Osthara", artist: "S S Thaman", image: "project images/Business-Man-2012.jpg", audio: "songs/businessmanply.mp3" },
+  { title: "Nuvvunte Naa Jathagaa", artist: "A. R. Rahman", image: "project images/I-Manoharudu-Telugu-2014-20190914115023-500x500.jpg", audio: "songs/is1.mp3" },
+  { title: "Paala Pitta", artist: "Devi Sri Prasad", image: "project images/Maharshi-Mahesh-Babu.jpg", audio: "songs/maharsis1.mp3" },
+  { title: "Gundu Sudhi", artist: "M.M. Keeravani", image: "project images/Chatrapathi-2000-500x500.jpg", audio: "songs/chatrapathis1.mp3" },
+  { title: "Life Is Beautiful", artist: "Mickey", image: "project images/lyfisbeautifulplay.jpg", audio: "songs/lyfs1.mp3" },
+  { title: "Halamithi Habibo", artist: "Anirudh Ravichander", image: "project images/Beast-Telugu-2022-250x250.jpg", audio: "songs/beasts1.mp3" },
+  { title: "Temper", artist: "Anoop Rubens", image: "project images/Temper-2015.jpg", audio: "songs/tempers1.mp3" },
+   { title: "Choododhu", artist: "Mani Sharma", image: "project images/pokiriply.jpeg", audio: "songs/pokiris1.mp3" },
+   { title: "Nairey Nairey", artist: "Chakri", image: "project images/Andhrawala-2003.jpg", audio: "songs/andrawala.mp3" },
+  { title: "Vachaadayyo Saami", artist: "Devi Sri Prasad", image: "project images/bharathaneenu.jpg", audio: "songs/bharaths1.mp3" },
+  { title: "pramanam", artist: "DSP", image: "project images/janatha-garage.jpg", audio: "songs/janathas1.mp3" },
+];
+
+    const allSongLists = {
+      scrollRow1: trendingSongs,
+      scrollRow2: recentlyPlayed,
+      scrollRow3: topAlbums,
+      scrollRow4: religion,
+      scrollRow5: editorialPicks,
+      scrollRow6: PickYourMood
+
+    };
+    function scrollMusicLeft() {
+    document.getElementById('musicTrack').scrollBy({
+      left: -280,
+      behavior: 'smooth'
+    });
+  }
+
+  function scrollMusicRight() {
+    document.getElementById('musicTrack').scrollBy({
+      left: 280,
+      behavior: 'smooth'
+    });
+  }
+
+    let currentRowId = null;
+    let currentIndex = null;
+
+    function populateScrollRow(rowId, songs) {
+      const row = document.getElementById(rowId);
+      row.innerHTML = '';
+      songs.forEach((song, index) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.dataset.index = index;
+        card.innerHTML = `
+          <img src="${song.image}" alt="${song.title}">
+          <div class="play-button" onclick='playSongGlobal("${rowId}", ${index})'>
+            <svg viewBox="0 0 64 64"><polygon points="16,12 52,32 16,52"/></svg>
+          </div>
+          <div class="info">
+            <div class="title">
+           <a href="${song.link}" target="_blank" style="text-decoration: none; color: inherit;">
+             ${song.title}
+       </a>
+     </div>
+            <div class="artist">${song.artist}</div>
+          </div>
+        `;
+        row.appendChild(card);
+      });
+    }
+
+     function scrollRowLeft(rowId) {
+    const el = document.getElementById(rowId);
+    if (!el) return;
+    el.scrollBy({ left: -300, behavior: 'smooth' });
+  }
+
+  function scrollRowRight(rowId) {
+    const el = document.getElementById(rowId);
+    if (!el) return;
+    el.scrollBy({ left: 300, behavior: 'smooth' });
+  }
+    function playSongGlobal(rowId, index) {
+      const song = allSongLists[rowId][index];
+      currentRowId = rowId;
+      currentIndex = index;
+      parent.frames['footerFrame']?.setSong?.(song);
+      highlightCurrentCard(rowId, index);
+    }
+
+    function highlightCurrentCard(rowId, index) {
+      document.querySelectorAll('.card.hovered').forEach(card => card.classList.remove('hovered'));
+      const row = document.getElementById(rowId);
+      const cards = row.querySelectorAll('.card');
+      if (cards[index]) {
+        cards[index].classList.add('hovered');
+        cards[index].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    }
+
+function nextSong() {
+  if (!currentRowId || currentIndex === null) return;
+  const songList = allSongLists[currentRowId];
+  const nextIndex = (currentIndex + 1) % songList.length;
+  playSongGlobal(currentRowId, nextIndex);
+}
+
+function prevSong() {
+  if (!currentRowId || currentIndex === null) return;
+
+  const songList = allSongLists[currentRowId];
+
+  // Calculate previous index (with wrap-around)
+  const prevIndex = (currentIndex - 1 + songList.length) % songList.length;
+
+  // Play previous song
+  playSongGlobal(currentRowId, prevIndex);
+}
+
+// Make it accessible to footer.html
+window.prevSong = prevSong;
+
+
+// Expose to footer
+window.nextSong = nextSong;
+
+
+
+    // Populate all sections
+    populateScrollRow("scrollRow1", trendingSongs);
+    populateScrollRow("scrollRow2", recentlyPlayed);
+    populateScrollRow("scrollRow3", topAlbums);
+    populateScrollRow("scrollRow4", religion);
+    populateScrollRow("scrollRow5", editorialPicks);
+    populateScrollRow("scrollRow6", PickYourMood);
+  </script>
+</body>
+</html>

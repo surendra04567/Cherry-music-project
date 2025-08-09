@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sidebar</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #111;
+      color: #fff;
+    }
+
+    .sidebar {
+      width: 100%;
+      padding: 20px;
+    }
+
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      color:#ff3c78;
+      font-weight: bold;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-transform: uppercase;
+      border-bottom: 1px solid #222;
+      padding-bottom: 6px;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    ul li {
+      padding: 10px 12px;
+      font-size: 15px;
+      color: #ddd;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      border-radius: 20px;
+      transition: background 0.2s ease;
+    }
+
+    ul li:hover {
+      background-color: #222;
+    }
+
+    .icon-list li i {
+      margin-right: 10px;
+      font-size: 16px;
+      color:white;
+      min-width: 20px;
+    }
+
+    .playlist-btn {
+      width: 100%;
+      padding: 12px;
+      background-color: transparent;
+      border: 1px solid #1cc29f;
+      color: #1cc29f;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .playlist-btn:hover {
+      background-color: #1cc29f;
+      color: #111;
+    }
+    .a-tag{
+      text-decoration: none;
+      color: inherit;
+    }
+    /* === Responsive for Mobile Devices === */
+    @media screen and (max-width: 768px) {
+      .sidebar {
+        padding: 15px 10px;
+      }
+
+      .section-title {
+        font-size: 13px;
+        gap: 8px;
+      }
+
+      ul li {
+        padding: 8px 10px;
+        font-size: 14px;
+      }
+
+      .icon-list li i {
+        font-size: 14px;
+        margin-right: 8px;
+      }
+
+      .playlist-btn {
+        font-size: 13px;
+        padding: 10px;
+        border-radius: 20px;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .section-title {
+        font-size: 12px;
+      }
+
+      ul li {
+        font-size: 13px;
+      }
+
+      .icon-list li i {
+        font-size: 13px;
+      }
+
+      .playlist-btn {
+        font-size: 12px;
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <div class="section">
+      <p class="section-title"><i class="fas fa-compass"></i> Browse</p>
+      <a href="" class="a-tag">
+      <ul>
+        <li>New Releases</li>
+        <li>Top Charts</li>
+        <li>Top Playlists</li>
+        <li>Top Artists</li>
+      </ul>
+    </div>
+    </a>
+
+    <div class="section">
+      <p class="section-title"><i class="fas fa-music"></i> Library</p>
+      <ul class="icon-list">
+        <li><i class="fas fa-history"></i> History</li>
+        <li><i class="fas fa-heart"></i> Liked Songs</li>
+        <li><i class="fas fa-compact-disc"></i> Albums</li>
+        <li><i class="fas fa-podcast"></i> Podcasts</li>
+        <li><i class="fas fa-user"></i> Artists</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

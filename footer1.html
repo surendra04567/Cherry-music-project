@@ -1,0 +1,206 @@
+<!-- <!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Music Footer Player</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #1e1e1e;
+      color: #fff;
+    }
+
+    .footer-player {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #111;
+      padding: 10px 20px;
+      border-top: 1px solid #333;
+      width: 100%;
+      position: fixed;
+      bottom: 0;
+      z-index: 999;
+    }
+
+    .song-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .song-info img {
+      width: 50px;
+      height: 50px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+
+    .song-details {
+      line-height: 1.3;
+    }
+
+    .song-details h4 {
+      font-size: 16px;
+      font-weight: bold;
+    }
+
+    .song-details p {
+      font-size: 14px;
+      color: #bbb;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 18px;
+    }
+
+    .controls i {
+      cursor: pointer;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .controls i:hover {
+      color: #1db954;
+      transform: scale(1.1);
+    }
+
+    .controls .fa-random {
+      color: #b2e6e0;
+    }
+
+    .play-btn {
+      font-size: 22px;
+    }
+
+    .right-section {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 14px;
+    }
+
+    .right-section i {
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .time {
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+  <!-- Footer Music Player -->
+  <div class="footer-player">
+    <!-- Left: Song Info -->
+    <div class="song-info">
+      <img id="footerImage" src="./project images/chutamale.png" alt="Chutthamalle" />
+      <div class="song-details">
+        <h4 id="footerTitle">Chutthamalle</h4>
+        <p id="footerArtist">Anirudh-Ravichander</p>
+      </div>
+    </div>
+
+    <!-- Center: Controls -->
+    <div class="controls">
+      <i class="fas fa-share-square" title="Share"></i>
+      <i class="fas fa-step-backward" title="Previous" onclick="handlePrevSong()"></i>
+      <i class="fas fa-play play-btn" id="playPauseBtn" title="Play/Pause" onclick="togglePlayPause()"></i>
+      <i class="fas fa-step-forward" title="Next" onclick="handleNextSong()"></i>
+      <i class="fas fa-random disabled" title="Shuffle (coming soon)"></i>
+    </div>
+
+    <!-- Right: Time, Menu, Volume -->
+    <div class="right-section">
+      <span class="time" id="timeDisplay">0:00 / 0:00</span>
+      <i class="fas fa-ellipsis-h" title="More"></i>
+      <i class="fas fa-volume-up" title="Volume"></i>
+      <i class="fas fa-expand-alt" title="Fullscreen"></i>
+    </div>
+  </div>
+
+  <!-- Hidden Audio -->
+  <audio id="audioPlayer" src="songs/chuttamlle.mp3"></audio>
+<!-- 
+  <script>
+    const audioPlayer = document.getElementById("audioPlayer");
+    const playBtn = document.getElementById("playPauseBtn");
+    const timeDisplay = document.getElementById("timeDisplay");
+    const footerImage = document.getElementById("footerImage");
+    const footerTitle = document.getElementById("footerTitle");
+    const footerArtist = document.getElementById("footerArtist");
+
+    function formatTime(sec) {
+      const minutes = Math.floor(sec / 60);
+      const seconds = Math.floor(sec % 60);
+      return `${minutes}:${seconds < 10 ? "0" : ""}${seconds}`;
+    }
+
+    audioPlayer.addEventListener("timeupdate", () => {
+      const current = formatTime(audioPlayer.currentTime);
+      const duration = formatTime(audioPlayer.duration || 0);
+      timeDisplay.textContent = `${current} / ${duration}`;
+    }); -->
+
+    // function togglePlayPause() {
+    //   if (audioPlayer.paused) {
+    //     audioPlayer.play();
+    //     playBtn.classList.remove("fa-play");
+    //     playBtn.classList.add("fa-pause");
+    //   } else {
+    //     audioPlayer.pause();
+    //     playBtn.classList.remove("fa-pause");
+    //     playBtn.classList.add("fa-play");
+    //   }
+    // }
+
+//   function setSong(audioSrc, title, artist, imageURL) {
+//   footerImage.src = imageURL;
+//   footerTitle.textContent = title;
+//   footerArtist.textContent = artist;
+//   audioPlayer.src = audioSrc;
+//   audioPlayer.play();
+
+//   playBtn.classList.remove("fa-play");
+//   playBtn.classList.add("fa-pause");
+// }
+
+
+//     function handleNextSong() {
+//       if (parent.frames['mainFrame']?.nextSong) {
+//         parent.frames['mainFrame'].nextSong();
+//       }
+//     }
+
+//     function handlePrevSong() {
+//       if (parent.frames['mainFrame']?.previousSong) {
+//         parent.frames['mainFrame'].previousSong();
+//       }
+//     }
+
+//     audioPlayer.addEventListener("ended", () => {
+//       handleNextSong();
+//     });
+//      footerFrame.setSong(song.src, song.title, song.singer, "cover.jpg");
+
+
+
+//   </script>
+// </body>
+// </html>  -->

@@ -1,0 +1,163 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Top Bar */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background-color: white;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  z-index: 100;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  height: 36px;
+}
+
+.brand {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.nav-links a {
+  margin: 0 10px;
+  font-size: 1rem;
+  color: #333;
+}
+
+/* Search Section */
+.search-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.search-section input {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+}
+
+/* Right Section */
+.right-section {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.lang-dropdown {
+  font-size: 0.9rem;
+}
+
+/* Layout */
+.main-layout {
+  display: flex;
+  margin-top: 64px;
+  height: calc(100vh - 64px);
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background-color: #f9f9f9;
+  padding: 20px;
+  overflow-y: auto;
+  border-right: 1px solid #ddd;
+}
+
+.sidebar h4 {
+  color: #777;
+  margin-bottom: 10px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 20px;
+}
+
+.sidebar li {
+  margin: 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.playlist-button {
+  text-align: center;
+}
+
+.playlist-button button {
+  background-color: #e6f7f1;
+  border: 1px solid #00b386;
+  color: #00b386;
+  padding: 8px 16px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+/* Content Area */
+.content {
+  flex-grow: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+.content h2 {
+  margin-bottom: 20px;
+}
+
+.songs-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.song-card {
+  width: 160px;
+  text-align: center;
+}
+
+.song-card img {
+  width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.song-title {
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.song-artists {
+  font-size: 0.85rem;
+  color: #666;
+}
